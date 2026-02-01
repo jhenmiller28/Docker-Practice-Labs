@@ -1,6 +1,20 @@
 import hashlib
-import os
+import os # la libreria necesaria para leer el entorno
 
+# antes mal : texto = "secretoBBVA2026"
+# ahora bien : buscamos una variable llamada SECRET_KEY
+# SINO LO ENCUENTRA USAR DEFAULT 123 OPR DEFECTO
+
+texto = os.getenv("SECRET_KEY","Default123")
+ 
+# aplicamos la trituradora 
+hash_obj = hashlib.sha256(texto.encode())
+resultado = hash_obj.hexdigest()
+
+print(f"texto recibido:{texto}")
+print(f"texto convertido con hash SHA-256:{resultado}")
+
+"""
 # texto secreto el cual puede venir en una varibale de entorno
 # declaramos el TEXTO SECRETO
 secreto = "BBVA_Accesso_"
@@ -18,5 +32,5 @@ print(f"texto original :{secreto}")
 print(f"huella SHA256: {hash_obj}")
 print(f"huelal SHA256 TRANSFORMADO A HEXADECIMALES{hash_hex}")
 print("INTEGRIDAD VERIFICADA")
-
+"""
 
